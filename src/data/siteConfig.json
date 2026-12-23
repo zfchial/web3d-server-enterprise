@@ -1,0 +1,32 @@
+{
+  "$comment": "Konfigurasi situs. Ganti nilai placeholder dengan data perusahaan asli.",
+  "brand": {
+    "company": "Nusantara Compute",
+    "product": "RackCore E2000",
+    "productType": "Server Enterprise 2U",
+    "tagline": "Infrastruktur kelas data center untuk bisnis Indonesia"
+  },
+  "hero": {
+    "eyebrow": "Server Enterprise 2U",
+    "headline": "Lihat ke dalam server yang menjalankan bisnis Anda",
+    "subheadline": "Buka casing secara virtual, klik setiap komponen, dan pahami nilainya untuk operasional 24/7.",
+    "primaryCta": "Jelajahi Server",
+    "secondaryCta": "Minta Penawaran"
+  },
+  "contact": {
+    "whatsappNumber": "6281234567890",
+    "whatsappMessage": "Halo Nusantara Compute, saya tertarik dengan server RackCore E2000 dan ingin meminta penawaran.",
+    "salesEmail": "sales@nusantaracompute.co.id",
+    "quoteEndpoint": ""
+  },
+  "model": {
+    "mode": "procedural",
+    "glbUrl": "./models/server.glb",
+    "dracoDecoderPath": "./draco/",
+    "glbCoverNode": "Cover"
+  },
+  "analytics": {
+    "endpoint": "",
+    "debug": true
+  }
+}

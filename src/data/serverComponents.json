@@ -1,0 +1,230 @@
+{
+  "$comment": "Satu-satunya sumber data komponen. Ubah spesifikasi, pesan jualan, atau sudut kamera di sini tanpa menyentuh kode 3D. Koordinat model3d relatif terhadap pusat server (satuan = 10 cm). glbNode = nama node di file .glb saat model asli dipakai.",
+  "components": [
+    {
+      "id": "cpu",
+      "name": "CPU",
+      "fullName": "2x Intel Xeon Gold 6530",
+      "category": "Komputasi",
+      "icon": "cpu",
+      "optional": false,
+      "summary": "Dua prosesor kelas data center untuk virtualisasi, database, dan aplikasi bisnis berat.",
+      "specs": [
+        { "label": "Jumlah core", "value": "2 x 32 core (64 core)" },
+        { "label": "Thread", "value": "128 thread" },
+        { "label": "Clock", "value": "2,1 GHz dasar / 4,0 GHz turbo" },
+        { "label": "Cache", "value": "160 MB L3 per CPU" }
+      ],
+      "salesPitch": "Mampu menjalankan banyak VM sekaligus",
+      "benefit": "Konsolidasikan puluhan server lama menjadi satu unit, hemat ruang rack, listrik, dan biaya lisensi.",
+      "model3d": {
+        "glbNode": "CPU",
+        "center": [-0.22, 0.0, 0.3],
+        "explodedOffset": [0, 1.9, 0],
+        "cameraDirection": [0.55, 1.0, 0.9],
+        "cameraDistance": 4.4,
+        "labelOffset": [0, 0.55, 0]
+      }
+    },
+    {
+      "id": "ram",
+      "name": "RAM",
+      "fullName": "512 GB DDR5 ECC RDIMM",
+      "category": "Memori",
+      "icon": "memory-stick",
+      "optional": false,
+      "summary": "Memori ECC yang mendeteksi dan memperbaiki kesalahan data secara otomatis.",
+      "specs": [
+        { "label": "Kapasitas", "value": "512 GB (16 x 32 GB)" },
+        { "label": "Tipe", "value": "DDR5-4800 ECC RDIMM" },
+        { "label": "Slot terpakai", "value": "16 dari 32 slot" },
+        { "label": "Slot kosong", "value": "16 slot (maks. 8 TB)" }
+      ],
+      "salesPitch": "Stabil dan mudah ditambah",
+      "benefit": "Separuh slot masih kosong, kapasitas bisa ditambah seiring pertumbuhan bisnis tanpa ganti server.",
+      "model3d": {
+        "glbNode": "RAM",
+        "center": [-0.22, -0.22, 0.3],
+        "explodedOffset": [0, 1.0, 0],
+        "cameraDirection": [-0.6, 1.0, 0.75],
+        "cameraDistance": 4.4,
+        "labelOffset": [0, 0.45, 0]
+      }
+    },
+    {
+      "id": "storage",
+      "name": "Disk SSD/NVMe/HDD",
+      "fullName": "12 Bay Hot-Swap NVMe + SAS",
+      "category": "Penyimpanan",
+      "icon": "hard-drive",
+      "optional": false,
+      "summary": "Kombinasi NVMe super cepat untuk data aktif dan HDD berkapasitas besar untuk arsip.",
+      "specs": [
+        { "label": "Kapasitas", "value": "79 TB mentah" },
+        { "label": "Jenis", "value": "4x NVMe U.2 3,84 TB + 8x HDD SAS 8 TB" },
+        { "label": "Jumlah bay", "value": "12 bay 3,5\"/2,5\" depan" },
+        { "label": "Hot-swap", "value": "Ya, caddy tanpa alat" }
+      ],
+      "salesPitch": "Ganti disk tanpa mematikan server",
+      "benefit": "Pemeliharaan dilakukan saat jam kerja tanpa downtime, layanan pelanggan tetap berjalan.",
+      "model3d": {
+        "glbNode": "Storage",
+        "center": [0, 0, 2.95],
+        "explodedOffset": [0, 0, 1.8],
+        "cameraDirection": [0.45, 0.35, 1.0],
+        "cameraDistance": 5.2,
+        "labelOffset": [0, 0.6, 0]
+      }
+    },
+    {
+      "id": "raid",
+      "name": "RAID Controller",
+      "fullName": "MegaRAID 9560-16i",
+      "category": "Perlindungan Data",
+      "icon": "shield-check",
+      "optional": false,
+      "summary": "Kontroler hardware RAID dengan cache yang dilindungi flash saat listrik padam.",
+      "specs": [
+        { "label": "Level RAID", "value": "0, 1, 5, 6, 10, 50, 60" },
+        { "label": "Cache", "value": "8 GB dengan CacheVault" },
+        { "label": "Antarmuka", "value": "PCIe 4.0 x8" },
+        { "label": "Dukungan disk", "value": "Hingga 16 disk SAS/SATA/NVMe" }
+      ],
+      "salesPitch": "Data tetap aman saat disk rusak",
+      "benefit": "Satu atau dua disk boleh gagal tanpa kehilangan data, risiko bisnis berkurang drastis.",
+      "model3d": {
+        "glbNode": "RAID",
+        "center": [-1.1, -0.05, -2.55],
+        "explodedOffset": [0, 1.4, 0],
+        "cameraDirection": [-0.9, 0.75, -0.35],
+        "cameraDistance": 3.4,
+        "labelOffset": [0, 0.5, 0]
+      }
+    },
+    {
+      "id": "motherboard",
+      "name": "Motherboard",
+      "fullName": "Dual Socket Intel C741",
+      "category": "Platform",
+      "icon": "circuit-board",
+      "optional": false,
+      "summary": "Papan induk dual socket dengan manajemen jarak jauh terintegrasi.",
+      "specs": [
+        { "label": "Chipset", "value": "Intel C741" },
+        { "label": "Slot PCIe", "value": "6x PCIe 5.0 (x16/x8)" },
+        { "label": "Socket", "value": "2x LGA4677" },
+        { "label": "Manajemen", "value": "BMC dengan IPMI & Redfish" }
+      ],
+      "salesPitch": "Ruang untuk ekspansi",
+      "benefit": "Tambahkan GPU, NIC, atau storage di kemudian hari, investasi aman untuk 5+ tahun.",
+      "model3d": {
+        "glbNode": "Motherboard",
+        "center": [-0.2, -0.4, -1.0],
+        "explodedOffset": [0, -1.2, 0],
+        "cameraDirection": [0.6, 1.25, 0.55],
+        "cameraDistance": 7.5,
+        "labelOffset": [0, 0.3, 0]
+      }
+    },
+    {
+      "id": "psu",
+      "name": "Power Supply",
+      "fullName": "2x 1600 W Titanium",
+      "category": "Daya",
+      "icon": "zap",
+      "optional": false,
+      "summary": "Dua catu daya efisiensi tinggi yang saling mem-backup.",
+      "specs": [
+        { "label": "Daya", "value": "2 x 1600 W" },
+        { "label": "Redundansi", "value": "1+1" },
+        { "label": "Efisiensi", "value": "80 PLUS Titanium (96%)" },
+        { "label": "Hot-swap", "value": "Ya" }
+      ],
+      "salesPitch": "Tetap hidup jika satu PSU gagal",
+      "benefit": "Server tetap menyala bila satu PSU atau satu jalur listrik bermasalah, tanpa gangguan layanan.",
+      "model3d": {
+        "glbNode": "PSU",
+        "center": [1.7, 0.02, -2.55],
+        "explodedOffset": [1.6, 0, 0],
+        "cameraDirection": [1.0, 0.6, -0.6],
+        "cameraDistance": 3.8,
+        "labelOffset": [0, 0.6, 0]
+      }
+    },
+    {
+      "id": "fans",
+      "name": "Kipas Pendingin",
+      "fullName": "6 Kipas Hot-Swap Dual-Rotor",
+      "category": "Pendinginan",
+      "icon": "fan",
+      "optional": false,
+      "summary": "Dinding kipas yang mengatur kecepatan otomatis sesuai suhu komponen.",
+      "specs": [
+        { "label": "Jumlah", "value": "6 kipas dual-rotor" },
+        { "label": "Hot-swap", "value": "Ya" },
+        { "label": "Redundansi", "value": "N+1" },
+        { "label": "Kontrol", "value": "Kecepatan otomatis berbasis sensor" }
+      ],
+      "salesPitch": "Suhu terjaga untuk operasi 24/7",
+      "benefit": "Komponen awet dan performa stabil sepanjang waktu, bahkan saat beban puncak.",
+      "model3d": {
+        "glbNode": "Fans",
+        "center": [0, 0, 1.7],
+        "explodedOffset": [0, 1.0, 0.6],
+        "cameraDirection": [0.3, 0.8, 1.0],
+        "cameraDistance": 4.8,
+        "labelOffset": [0, 0.55, 0]
+      }
+    },
+    {
+      "id": "nic",
+      "name": "Kartu Jaringan",
+      "fullName": "Dual 25 GbE SFP28",
+      "category": "Jaringan",
+      "icon": "network",
+      "optional": false,
+      "summary": "Konektivitas jaringan berkecepatan tinggi untuk virtualisasi dan storage.",
+      "specs": [
+        { "label": "Kecepatan", "value": "25 GbE per port" },
+        { "label": "Jumlah port", "value": "2x SFP28 + 2x 10 GbE RJ45" },
+        { "label": "Antarmuka", "value": "PCIe 4.0 x8" },
+        { "label": "Fitur", "value": "RDMA (RoCE v2), SR-IOV" }
+      ],
+      "salesPitch": "Transfer data cepat",
+      "benefit": "Backup, migrasi VM, dan akses aplikasi berjalan cepat tanpa bottleneck jaringan.",
+      "model3d": {
+        "glbNode": "NIC",
+        "center": [-0.6, -0.08, -2.65],
+        "explodedOffset": [0, 0.9, -1.1],
+        "cameraDirection": [-0.45, 0.6, -1.0],
+        "cameraDistance": 3.4,
+        "labelOffset": [0, 0.5, 0]
+      }
+    },
+    {
+      "id": "gpu",
+      "name": "GPU (opsional)",
+      "fullName": "NVIDIA L4 24 GB",
+      "category": "Akselerator AI",
+      "icon": "sparkles",
+      "optional": true,
+      "summary": "Akselerator hemat daya untuk inferensi AI, video, dan grafis virtual.",
+      "specs": [
+        { "label": "Tipe", "value": "NVIDIA L4 Tensor Core" },
+        { "label": "Memori", "value": "24 GB GDDR6" },
+        { "label": "Daya", "value": "72 W, low-profile" },
+        { "label": "Ketersediaan", "value": "Opsional, bisa ditambah nanti" }
+      ],
+      "salesPitch": "Siap untuk beban AI",
+      "benefit": "Jalankan chatbot, analitik video, dan model AI langsung di server sendiri, data tetap aman.",
+      "model3d": {
+        "glbNode": "GPU",
+        "center": [-1.7, -0.05, -2.2],
+        "explodedOffset": [-1.5, 0.4, 0],
+        "cameraDirection": [-1.0, 0.6, -0.2],
+        "cameraDistance": 3.8,
+        "labelOffset": [0, 0.55, 0]
+      }
+    }
+  ]
+}
