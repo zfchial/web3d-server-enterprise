@@ -43,9 +43,16 @@ export const MAT = {
     roughness: 0.24,
   }),
   pcbDark: new THREE.MeshStandardMaterial({
-    color: '#0e2928',
-    metalness: 0.35,
-    roughness: 0.6,
+    color: '#13594a',
+    metalness: 0.28,
+    roughness: 0.45,
+  }),
+  pcbTrace: new THREE.MeshStandardMaterial({
+    color: '#2dd4bf',
+    emissive: '#0d9488',
+    emissiveIntensity: 0.35,
+    metalness: 0.7,
+    roughness: 0.3,
   }),
   pcbBlue: new THREE.MeshStandardMaterial({
     color: '#12273b',

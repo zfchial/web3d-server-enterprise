@@ -181,28 +181,108 @@ export function ProceduralServer2U() {
 
       {/* ==================== 1. MOTHERBOARD ==================== */}
       <ComponentPart id="motherboard">
-        <group position={[-0.2, -0.39, -1.0]}>
-          {/* Papan PCB utama */}
-          <mesh material={MAT.pcbDark} receiveShadow>
-            <boxGeometry args={[3.75, 0.05, 4.55]} />
+        <group position={[-0.2, -0.35, -0.95]}>
+          {/* Papan PCB utama (hijau-teal server enterprise) */}
+          <mesh material={MAT.pcbDark} castShadow receiveShadow>
+            <boxGeometry args={[3.85, 0.07, 4.65]} />
           </mesh>
-          {/* Chipset PCH + heatsink kecil */}
-          <mesh position={[0.9, 0.09, -0.7]} material={MAT.darkAnodized}>
-            <boxGeometry args={[0.48, 0.12, 0.48]} />
+
+          {/* Bingkai silkscreen / jalur tepi PCB agar kontras jelas */}
+          <mesh position={[0, 0.04, 2.26]} material={MAT.pcbTrace}>
+            <boxGeometry args={[3.72, 0.012, 0.03]} />
           </mesh>
-          {/* Chip BMC Manajemen */}
-          <mesh position={[0.95, 0.05, -1.65]} material={MAT.silicon}>
-            <boxGeometry args={[0.26, 0.04, 0.26]} />
+          <mesh position={[0, 0.04, -2.26]} material={MAT.pcbTrace}>
+            <boxGeometry args={[3.72, 0.012, 0.03]} />
           </mesh>
-          {/* Slot PCIe 5.0 */}
-          {[-1.4, -0.95, -0.45, 0.1].map((x, i) => (
-            <mesh key={i} position={[x, 0.06, -1.45]} material={MAT.plasticDark}>
-              <boxGeometry args={[0.1, 0.08, 1.1]} />
+          <mesh position={[-1.86, 0.04, 0]} material={MAT.pcbTrace}>
+            <boxGeometry args={[0.03, 0.012, 4.52]} />
+          </mesh>
+          <mesh position={[1.86, 0.04, 0]} material={MAT.pcbTrace}>
+            <boxGeometry args={[0.03, 0.012, 4.52]} />
+          </mesh>
+
+          {/* Jalur sirkuit (copper/gold traces) di permukaan PCB */}
+          {[-1.2, -0.5, 0.2, 0.95].map((z, i) => (
+            <mesh key={`tr-${i}`} position={[0, 0.038, z]} material={MAT.goldPin}>
+              <boxGeometry args={[3.45, 0.01, 0.03]} />
             </mesh>
           ))}
-          {/* Jalur tembaga dekoratif tipis */}
-          <mesh position={[0, 0.03, 0.15]} material={MAT.goldPin}>
-            <boxGeometry args={[3.3, 0.008, 0.04]} />
+          {[-1.3, 0.0, 1.3].map((x, i) => (
+            <mesh key={`tv-${i}`} position={[x, 0.038, 0]} material={MAT.pcbTrace}>
+              <boxGeometry args={[0.025, 0.01, 4.2]} />
+            </mesh>
+          ))}
+
+          {/* 6 Standoff kuningan (baud pemasangan motherboard) */}
+          {[
+            [-1.72, -2.05],
+            [1.72, -2.05],
+            [-1.72, 0],
+            [1.72, 0],
+            [-1.72, 2.05],
+            [1.72, 2.05],
+          ].map(([sx, sz], i) => (
+            <mesh key={`st-${i}`} position={[sx, 0.045, sz]} material={MAT.goldPin}>
+              <cylinderGeometry args={[0.06, 0.06, 0.03, 12]} />
+            </mesh>
+          ))}
+
+          {/* Chipset Intel C741 PCH + heatsink sirip aluminium & aksen cyan */}
+          <group position={[1.05, 0.09, -0.55]}>
+            <mesh material={MAT.darkAnodized} castShadow>
+              <boxGeometry args={[0.58, 0.11, 0.58]} />
+            </mesh>
+            {[-0.2, -0.1, 0, 0.1, 0.2].map((fx, i) => (
+              <mesh key={i} position={[fx, 0.065, 0]} material={MAT.brushedAlu}>
+                <boxGeometry args={[0.04, 0.04, 0.54]} />
+              </mesh>
+            ))}
+            <mesh position={[0, 0.09, 0]} material={MAT.cyanAccent}>
+              <boxGeometry args={[0.24, 0.015, 0.24]} />
+            </mesh>
+          </group>
+
+          {/* Chip BMC Manajemen (IPMI/Redfish) + baterai CMOS perak */}
+          <mesh position={[1.1, 0.065, -1.55]} material={MAT.silicon}>
+            <boxGeometry args={[0.34, 0.06, 0.34]} />
+          </mesh>
+          <mesh position={[1.1, 0.098, -1.55]} material={MAT.brushedAlu}>
+            <boxGeometry args={[0.2, 0.01, 0.2]} />
+          </mesh>
+          <mesh position={[1.42, 0.065, 0.55]} material={MAT.brushedAlu}>
+            <cylinderGeometry args={[0.16, 0.16, 0.045, 18]} />
+          </mesh>
+
+          {/* 6 Slot PCIe 5.0 dengan pelindung logam (reinforced steel armor) */}
+          {[-1.5, -1.12, -0.74, -0.36, 0.02, 0.4].map((x, i) => (
+            <group key={`pcie-${i}`} position={[x, 0.075, -1.45]}>
+              <mesh material={MAT.brushedAlu}>
+                <boxGeometry args={[0.11, 0.09, 1.18]} />
+              </mesh>
+              <mesh position={[0, 0.02, 0]} material={MAT.plasticDark}>
+                <boxGeometry args={[0.06, 0.07, 1.1]} />
+              </mesh>
+            </group>
+          ))}
+
+          {/* Deretan VRM Chokes & Kapasitor solid di sisi atas/bawah area CPU */}
+          {[-1.2, -0.95, -0.7, -0.45, -0.1, 0.15, 0.4, 0.65].map((vx, i) => (
+            <group key={`vrm-${i}`} position={[vx, 0.08, 1.85]}>
+              <mesh material={MAT.darkAnodized}>
+                <boxGeometry args={[0.14, 0.1, 0.14]} />
+              </mesh>
+              <mesh position={[0, 0.02, -0.2]} material={MAT.brushedAlu}>
+                <cylinderGeometry args={[0.055, 0.055, 0.12, 10]} />
+              </mesh>
+            </group>
+          ))}
+
+          {/* Konektor daya 24-pin & MCIO di sisi kanan papan */}
+          <mesh position={[1.65, 0.1, 1.3]} material={MAT.plasticDark}>
+            <boxGeometry args={[0.22, 0.14, 0.72]} />
+          </mesh>
+          <mesh position={[1.65, 0.175, 1.3]} material={MAT.goldPin}>
+            <boxGeometry args={[0.12, 0.02, 0.62]} />
           </mesh>
         </group>
       </ComponentPart>
