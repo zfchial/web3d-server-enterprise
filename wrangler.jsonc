@@ -1,7 +1,13 @@
 {
   "name": "web3d-server-enterprise",
   "compatibility_date": "2026-12-23",
-  "workers_dev": true,
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "server3d.qword.tech",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"

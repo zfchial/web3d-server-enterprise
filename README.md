@@ -2,10 +2,10 @@
 
 Web iklan interaktif 3D bertema **Server Enterprise 2U** di dalam rack data center. Pengunjung dapat membuka server secara virtual, mengaktifkan *exploded view*, mengklik 9 komponen utama untuk melihat spesifikasi dan nilai bisnis, lalu mengirim permintaan penawaran melalui form atau WhatsApp.
 
-## Demo Langsung (GitHub Pages)
-https://zfchial.github.io/web3d-server-enterprise/
+## Demo Langsung
+https://server3d.qword.tech/
 
-*(Uji mode fallback tanpa WebGL: https://zfchial.github.io/web3d-server-enterprise/?fallback=1)*
+*(Uji mode fallback tanpa WebGL: https://server3d.qword.tech/?fallback=1)*
 
 ## Teknologi
 - **React + Vite + TypeScript**
